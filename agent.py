@@ -1,8 +1,12 @@
 """A minimal agent: an LLM in a loop with tools it can ask us to run."""
 
 import anthropic
+from dotenv import load_dotenv
 
 from tools import TOOL_FUNCTIONS, TOOL_SCHEMAS
+
+# Read ANTHROPIC_API_KEY from .env. A value already set in the shell wins.
+load_dotenv()
 
 MODEL = "claude-sonnet-5-5"
 MAX_TURNS = 10

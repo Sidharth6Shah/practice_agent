@@ -11,8 +11,8 @@ A deliberately minimal teaching agent: a Claude model in a hand-written tool-use
 ```bash
 uv venv
 source .venv/bin/activate
-uv pip install anthropic duckdb pandas
-export ANTHROPIC_API_KEY=sk-...
+uv pip install anthropic duckdb pandas python-dotenv
+# put your key in .env: ANTHROPIC_API_KEY=sk-...
 python main.py "Which rep sold the most units in March?"
 ```
 
@@ -28,3 +28,7 @@ There is no dependency manifest, test suite, or linter configured.
 ## README experiments
 
 The README suggests these exercises, and changes may be asked for with them in mind: removing the schema hint from `SYSTEM_PROMPT`, querying a nonexistent column to watch the error feed back into the loop, setting `MAX_TURNS = 1`, and adding a third tool (for example, a row count).
+
+## API key
+
+`agent.py` calls `load_dotenv()` on import, so `ANTHROPIC_API_KEY` is read from `.env` in the repo root (git-ignored; `.env.example` is the committed template). A key already exported in the shell takes precedence.

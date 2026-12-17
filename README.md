@@ -7,8 +7,8 @@ An LLM in a loop with two tools, pointed at a CSV. No framework.
 ```bash
 uv venv
 source .venv/bin/activate
-uv pip install anthropic duckdb pandas
-export ANTHROPIC_API_KEY=sk-...
+uv pip install anthropic duckdb pandas python-dotenv
+# put your key in .env: ANTHROPIC_API_KEY=sk-...
 python main.py "Which rep sold the most units in March?"
 ```
 
